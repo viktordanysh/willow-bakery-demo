@@ -518,6 +518,8 @@ button{cursor:pointer}
     overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;-webkit-user-select:none;user-select:none}
   .sectors.drag{cursor:grabbing}.sectors.drag button{pointer-events:none}}
 /* ── v14: a still page ── */
+/* chosen sector: one even hairline of orange all round */
+.sectors button.on,.sectors button.on:hover{box-shadow:inset 0 0 0 1px var(--p1),0 0 10px rgba(255,92,0,.18)}
 /* printing the receipt: always black on white, whichever mode is on screen */
 @media print{
   html,body{background:#fff!important;position:static!important;overflow:visible!important;height:auto!important}

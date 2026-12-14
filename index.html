@@ -523,7 +523,8 @@ html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{position:fixed;inset:0}
 .slot>.scr{overflow:hidden}
-.log pre{overflow:hidden!important;touch-action:none}
+.log pre{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch}
+@media (max-width:760px){.log pre{scrollbar-width:none}.log pre::-webkit-scrollbar{display:none}.phases{display:none!important}}
 .sectors .sh{display:none}
 .sectors .sh{font-style:normal}
 /* narrow screens: an error takes the place of its label, so no empty line is kept under every field */

@@ -18,7 +18,7 @@ An interactive prototype of a small-business insurance journey, from the first q
 
 ## A note on night mode
 
-The prototype opens in night mode, and I'd love you to try both. I really like Corgi's light colours, and I lean towards light interfaces myself. But a lot of people look at things like insurance on their phone in the evening, after the shop has closed, and for them a dark screen is simply kinder. So I built the night mode from the same palette: the same orange, the same Geist, the same logo. The **sun icon** in the top bar switches between them, and `?theme=light` opens the light mode directly.
+The prototype opens in light mode, in Corgi's own colours. Please try night mode too: the **moon icon** in the top bar switches. I lean towards light interfaces myself, but a lot of people look at things like insurance on their phone in the evening, after the shop has closed, and for them a dark screen is simply kinder. So I built it from the same palette: the same orange, the same Geist, the same logo. `?theme=dark` opens night mode directly.
 
 ## How it is built
 
@@ -79,7 +79,7 @@ The brief supplied two prices only, so the prototype refuses rather than guesses
 
 **Trade-offs.**
 
-- A dark, glass-like interface is a bolder reading of the brand than Corgi's white-and-orange documents. I kept the logo, the orange and Geist exact, and the light mode uses the site's own colours.
+- A glass-like interface is a bolder reading of the brand than Corgi's flat white-and-orange pages. I kept the logo, the orange and Geist exact, and it opens in Corgi's light colours; night mode is one tap away.
 - Fitting every step to the screen means that on the smallest phones the longest screens are drawn smaller. I chose that over scrolling, and would test it with real customers.
 - A single file of plain JavaScript is easy to open and review, but it is not how I would structure production code.
 - Refusing unsupported inputs (other trades, 3 employees) is accurate to the brief, but a real customer would hit those walls. In production these would be real prices.

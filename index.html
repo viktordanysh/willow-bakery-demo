@@ -459,6 +459,38 @@ button{cursor:pointer}
 @media (max-width:760px){#s-pay .row2{grid-template-columns:repeat(2,minmax(0,1fr))}.alert{padding:10px 12px;gap:6px}.alert p{font-size:13px;line-height:1.4}.hero.is-stale .shield{display:none}}
 .pill{white-space:nowrap}@media (max-width:420px){#demoBtn span{display:none}}
 .pill.armed::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--p1);box-shadow:0 0 8px var(--p1);vertical-align:1px}
+/* ── v12 ── */
+#rippleLayer{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:30}
+#qBody,#qBody>.stack,.tradeBox,#tradeList,.opts{align-content:start}
+.scr.clip{overflow:hidden}
+.scr.clip>*{flex:none}
+.scr.clip>.grow{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-mask:linear-gradient(#000 calc(100% - 16px),transparent);mask:linear-gradient(#000 calc(100% - 16px),transparent);padding-bottom:10px}
+.scr.clip:not(:has(>.grow)):not(#s-q){overflow-y:auto}
+#s-q.clip>.stack{min-height:0;flex:1 1 0}
+.log pre{transition:none!important}
+#s-q.clip #qBody{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -6px;padding:2px 6px 10px;-webkit-mask:linear-gradient(#000 calc(100% - 18px),transparent);mask:linear-gradient(#000 calc(100% - 18px),transparent)}
+@media (max-width:520px) and (max-height:760px){
+  #s-q #qBody>.kick{display:none}
+  #s-quote .hero .shield,#s-done .hero .shield{max-width:100px}
+}
+@media (max-width:520px){
+  #s-q.first #qBody>.help{display:none}
+  #s-q.first #g-tradeq>.lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #s-q.first #tradeList:not(.found) .lbl{display:none}
+}
+.ticks li{gap:11px}
+.ticks li i{width:20px;height:20px;border:0;background:none!important;box-shadow:none!important;display:block}
+.ticks li.done i::after{content:none}
+.ticks li i svg{width:20px;height:20px;display:block;overflow:visible}
+.ticks .tr{fill:none;stroke:currentColor;stroke-width:1.4;opacity:.45;transition:fill .3s,stroke .3s,opacity .3s}
+.ticks .tk{fill:none;stroke:var(--on-p);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .38s .12s var(--ease-out)}
+.ticks li.now{color:var(--text-2)}
+.ticks li.now .tr{stroke:var(--p1);opacity:1;stroke-dasharray:16 42;transform-box:fill-box;transform-origin:center;animation:spin .9s linear infinite}
+.ticks li.done .tr{fill:var(--p1);stroke:var(--p1);opacity:1}
+.ticks li.done .tk{stroke-dashoffset:0}
+.ticks li.done i{animation:tick .4s var(--ease-out)}
+#sumNote{margin-top:-2px}
+@media (max-width:520px){#s-quote .dtop{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}}
 /* ── v11 ── */
 .nw{white-space:nowrap}
 .payhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 18px}.payhead .help{font-size:13.5px}
@@ -543,7 +575,8 @@ button{cursor:pointer}
       <nav class="prog rise" style="--i:0" aria-label="Steps"></nav>
       <div class="kick rise" style="--i:0">Step 5 of 5 · Check your answers</div>
       <h2 class="h2 rise" style="--i:1">Does this look right?</h2>
-      <div class="sum rise blk" style="--i:2" id="sum"></div>
+      <div class="sum rise blk grow" style="--i:2" id="sum"></div>
+      <div class="note rise" style="--i:3" id="sumNote" hidden></div>
       <div class="nav rise blk" style="--i:3">
         <button class="ghost" type="button" data-act="back">Back</button>
         <button class="btn" type="button" data-act="submit" id="sumGo"><span class="t">Get my quote</span><span class="spin"></span></button>
@@ -569,9 +602,9 @@ button{cursor:pointer}
             <circle class="sh-dot" r="4.5"><animateMotion dur="9s" repeatCount="indefinite" path="M12 160a138 42 0 1 0 276 0a138 42 0 1 0-276 0"/></circle>
           </svg>
       <ul class="ticks rise blk" style="--i:3" id="ticks">
-        <li><i></i>Your bakery and its premises</li>
-        <li><i></i>Turnover, team and claims history</li>
-        <li><i></i>Public liability and equipment cover</li>
+        <li><i><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="9"/><path class="tk" pathLength="1" d="M6.2 10.3l2.6 2.6 5-5.4"/></svg></i>Your bakery and its premises</li>
+        <li><i><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="9"/><path class="tk" pathLength="1" d="M6.2 10.3l2.6 2.6 5-5.4"/></svg></i>Turnover, team and claims history</li>
+        <li><i><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="9"/><path class="tk" pathLength="1" d="M6.2 10.3l2.6 2.6 5-5.4"/></svg></i>Your cover and its limits</li>
       </ul>
       <div class="alert" id="genFail" hidden>
         <strong>We couldn't get your quote</strong>
@@ -587,7 +620,7 @@ button{cursor:pointer}
         <div class="hello"><small>Your quote,</small><strong>Willow Bakery</strong></div>
         <span class="chip ok">Quote saved</span>
       </div>
-      <div class="body">
+      <div class="body grow">
         <div class="hero rise blk" style="--i:1" id="hero">
           <svg class="shield" viewBox="0 0 300 220" aria-hidden="true">
             <ellipse class="ring-base" cx="150" cy="160" rx="138" ry="42"/>
@@ -638,7 +671,7 @@ button{cursor:pointer}
       <div class="kick rise" style="--i:0">Before you pay</div>
       <h2 class="h2 rise" style="--i:1">Review and accept</h2>
       <div class="note rise" id="reaccept" style="--i:1" hidden><strong>Your answers changed</strong>Please check the new price and accept again.</div>
-      <div class="sched rise blk" style="--i:2" id="acceptSum"></div>
+      <div class="sched rise blk grow" style="--i:2" id="acceptSum"></div>
       <label class="consent gl rise blk" style="--i:3"><input type="checkbox" id="accept"><span class="box"></span><span id="acceptText"></span></label>
       <div class="nav rise blk" style="--i:4">
         <button class="ghost" type="button" data-act="toQuote">Back</button>
@@ -650,6 +683,7 @@ button{cursor:pointer}
     <section class="scr pad stack" id="s-pay" data-w="m" aria-label="Payment">
       <div class="kick rise" style="--i:0">Payment</div>
       <div class="payhead rise" style="--i:1"><h2 class="h2" id="payTitle">Pay £82 today</h2><p class="help" id="paySub">First of 12 monthly payments. £984 for the year, no fees.</p></div>
+      <div class="stack grow">
       <div class="note rise" style="--i:2"><strong><span class="testtag">TEST</span>&nbsp; Demo checkout</strong>No real money moves. Use the test card below.</div>
       <div id="g-cname" class="grp rise blk" style="--i:3"><label class="lbl" for="f-cname">Name on card</label>
         <div class="field gl"><input id="f-cname" autocomplete="off" data-fill="Alex Morgan" placeholder="Alex Morgan"><span class="kbd"><b>→</b>fill</span></div><div class="err" id="e-cname"></div></div>
@@ -658,6 +692,7 @@ button{cursor:pointer}
       <div class="row2 rise blk" style="--i:5">
         <div id="g-exp" class="grp"><label class="lbl" for="f-exp">Expiry</label><div class="field gl"><input id="f-exp" autocomplete="off" data-fill="12/29" placeholder="12/29"><span class="kbd"><b>→</b>fill</span></div><div class="err" id="e-exp"></div></div>
         <div id="g-cvc" class="grp"><label class="lbl" for="f-cvc">CVC</label><div class="field gl"><input id="f-cvc" inputmode="numeric" autocomplete="off" data-fill="123" placeholder="123"><span class="kbd"><b>→</b>fill</span></div><div class="err" id="e-cvc"></div></div>
+      </div>
       </div>
       <div class="alert" id="payFail" hidden><strong>Payment didn't go through</strong><p id="payFailP">The test bank declined it. Nothing was charged. Your accepted quote and card details are kept. Try again.</p></div>
       <button class="btn rise blk" style="--i:6" type="button" data-act="pay" id="payBtn"><span class="t" id="payLbl">Pay £82</span><span class="spin"></span></button>
@@ -670,7 +705,7 @@ button{cursor:pointer}
         <div class="hello"><small>You're covered,</small><strong>Willow Bakery</strong></div>
         <span class="chip ok" id="dChip">Policy active · demo</span>
       </div>
-      <div class="body">
+      <div class="body grow">
         <div class="hero rise" style="--i:1">
           <svg class="shield" viewBox="0 0 300 220" aria-hidden="true">
             <ellipse class="ring-base" cx="150" cy="160" rx="138" ry="42"/>
@@ -736,7 +771,7 @@ button{cursor:pointer}
 <div class="glass toast" id="toast" role="status"><span id="toastT"></span><button class="link" type="button" id="toastA"></button></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="grain" aria-hidden="true"></div>
-<div class="ripple" id="ripple"></div>
+<div id="rippleLayer" aria-hidden="true"><div class="ripple" id="ripple"></div></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <linearGradient id="neonG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5C00"/><stop offset=".55" stop-color="#FF9A5C"/><stop offset="1" stop-color="#FFDECC"/></linearGradient>
@@ -946,7 +981,7 @@ function tradeBox() {
     list = m.length ? choice('activity', `${m.length} match${m.length > 1 ? 'es' : ''} for “${esc(q)}”`, m.map(t => [t[0], secOf(t[1])[1], t[3]]), true)
       : `<div class="grp" id="g-activity"><span class="lbl">No matches</span><p class="help">Nothing matches “${esc(q)}”. Try another word, or pick a sector.</p><div class="err" id="e-activity"></div></div>`; }
   else list = choice('activity', secOf(sec)[1], TRADES.filter(t => t[1] === sec).map(t => [t[0], t[2], t[3]]), true);
-  return nav + `<div id="tradeList">${list}</div>`;
+  return nav + `<div id="tradeList" class="${q ? 'found' : ''}">${list}</div>`;
 }
 const STEPS = ['Business', 'Details', 'Cover', 'More', 'Check'];
 function renderProg() {
@@ -1000,7 +1035,7 @@ const Q = [
       if (!a.contact.trim()) e.contact = 'Enter your name';
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim())) e.email = 'Enter a full email address';
       return e; } },
-  { k: 'Cover', h: 'Choose your cover', help: 'Pick each cover you need. This demo has one price, for both together.',
+  { k: 'Cover', h: 'Choose your cover', help: 'Choose one or both. Most bakeries take both.',
     body: () => `<div class="grp" id="g-covers"><div class="opts">
       ${[['pl', 'Public liability', 'Pays if a customer is hurt at your shop or made ill by something you sold, including legal costs.', ['Limit <b>£1,000,000</b>']],
          ['eq', 'Business equipment', 'Repairs or replaces ovens, mixers, fridges and tills after damage, theft or breakdown.', ['Cover <b>£15,000</b>', 'Excess <b>£250</b> per claim', 'Excludes <b>stock spoilage</b>']]]
@@ -1009,7 +1044,7 @@ const Q = [
             <span class="top">${t}<i></i></span><span class="what">${d}</span><span class="facts">${f.map(x => `<span class="chip">${x}</span>`).join('')}</span></button>`; }).join('')}
       </div><div class="err" id="e-covers"></div>
       <p class="fine">Stock spoilage means food that goes off, for example when a fridge breaks down. It isn't covered by this policy.</p></div>`,
-    check: a => (a.covers.pl && a.covers.eq) ? {} : { covers: (a.covers.pl || a.covers.eq) ? 'Select both. This demo prices them together.' : 'Choose the cover you need' } },
+    check: a => (a.covers.pl || a.covers.eq) ? {} : { covers: 'Choose at least one cover' } },
   { k: 'A few more details', h: 'Almost there', help: 'These help us price your cover.',
     body: () => field('turnover', 'Yearly turnover', '180,000', { pre: '£', mode: 'numeric' }) +
       field('employees', 'Employees', '2', { icon: 'ppl', mode: 'numeric', hint: 'Everyone you pay, including part-time and weekend staff.' }) +
@@ -1040,7 +1075,7 @@ async function stepTo(n, dir) {
 }
 function renderQ(focusFirst) {
   const q = Q[S.step];
-  $('#s-q').dataset.w = S.step === 1 ? 'm' : 'n'; $('#s-q').classList.toggle('wide', S.step === 1);
+  $('#s-q').dataset.w = S.step === 1 ? 'm' : 'n'; $('#s-q').classList.toggle('wide', S.step === 1); $('#s-q').classList.toggle('first', S.step === 0);
   renderProg();
   $('#qBody').innerHTML = `<div class="kick">Step ${S.step + 1} of 5 · ${q.k}</div><h2 class="h2">${q.h}</h2><p class="help">${q.help}</p><div class="stack">${q.body()}</div>`;
   $$('#qBody .stack>*').forEach((el, i) => el.style.setProperty('--k', i));
@@ -1091,34 +1126,61 @@ function clearErr(k) { const g = $('#g-' + k); if (!g) return; g.classList.remov
 /* ── Panel morph ──────────────────────────────────────────────────── */
 const slot = $('#slot'), log = $('#log');
 const cur = () => $('#s-' + S.screen);
-const stage = $('.stage'), SCALE = .9, CAP = 690;
+const stage = $('.stage'), SCALE = .9, CAP = 690, CAP_D = 560;
+let lastVh = 0;
 function fit() {
-  const vw = document.documentElement.clientWidth, vh = innerHeight, mob = vw <= 760, phone = vw < 520, s = mob ? 1 : SCALE;
+  const vw = document.documentElement.clientWidth, mob = vw <= 760, phone = vw < 520;
+  let vh = innerHeight;
+  // a phone keyboard shrinks the window: keep the layout as it was while someone is typing
+  if (mob && lastVh && vh < lastVh && document.activeElement && document.activeElement.matches('input,textarea')) vh = lastVh;
+  lastVh = vh;
   const W = mob ? (phone ? vw - 16 : Math.round(vw * .9)) : Math.min(880, vw - 32);   // phones use the full width; anything wider leaves sky at the sides
   const top = mob ? 54 : 62, gaps = mob ? 16 : 26;
   const c = cur(); if (!c) return;
-  $$('.scr').forEach(x => x.style.width = W + 'px');
-  // the terminal gives way (one line) when a step needs the room, so the card never scrolls
+  $$('.scr').forEach(x => { x.style.width = W + 'px'; x.style.height = ''; x.classList.remove('clip'); });
   c.style.minHeight = '0'; const nat = c.offsetHeight;
   log.classList.remove('short', 'mini', 'off');
-  const ex = mob ? 0 : log.offsetHeight - 98, room = () => vh - top - log.offsetHeight - gaps + ex;
-  const full = room(), stack0 = (phone ? full : Math.min(full, CAP)) + log.offsetHeight + (mob ? 8 : 12);
-  let H = phone ? full : Math.min(full, Math.max(CAP, nat));
-  if (nat > H) { log.classList.add('short'); H = room(); }
-  if (nat > H) { log.classList.add('mini'); H = vh - top - log.offsetHeight - gaps; }
-  if (nat > H) { log.classList.add('off'); H = vh - top - gaps + (mob ? 8 : 12); }
-  H = Math.max(mob ? 440 : 500, H);
+  const L = () => log.offsetHeight;
+  let s = mob ? 1 : SCALE, H, clip = false;
+  if (mob) {
+    // the terminal gives way a step at a time; past that the card scrolls inside, so the terminal always stays
+    const room = () => vh - top - L() - gaps;
+    if (nat > room()) log.classList.add('short');
+    if (nat > room()) log.classList.add('mini');
+    if (room() < 300) log.classList.add('off');                    // a phone on its side needs every line for the card
+    const r = log.classList.contains('off') ? vh - top - gaps + 8 : room();
+    H = phone ? r : Math.min(r, Math.max(CAP, nat));
+    clip = nat > H;
+  } else {
+    // desktop draws the card and terminal smaller; on a short laptop screen draw them smaller still rather than drop the terminal
+    const room = k => (vh - 76) / k - 12 - L();
+    let done = false;
+    for (const tier of ['', 'short', 'mini']) {
+      if (tier) log.classList.add(tier);
+      if (nat <= room(SCALE)) { s = SCALE; H = Math.max(nat, Math.min(CAP_D, room(SCALE))); done = true; break; }
+      const k = (vh - 76) / (nat + 12 + L());
+      if (k >= .8) { s = k; H = nat; done = true; break; }
+    }
+    if (!done) { s = Math.max(.7, (vh - 76) / (nat + 12 + L())); H = Math.min(nat, room(s)); clip = nat > H; }
+  }
+  H = Math.round(H);
   $$('.scr').forEach(x => x.style.minHeight = H + 'px');
-  // beyond phones the card and terminal sit in open sky, a little above centre; on desktop they are also drawn 10% smaller
-  const free = Math.max(0, vh - 56 - s * stack0), ty = Math.round(56 + free * .42 - top * s);
+  if (clip) { c.style.height = H + 'px'; c.classList.add('clip'); }
+  const stack = H + (L() ? L() + (mob ? 8 : 12) : 0);
+  // beyond phones the card and terminal sit in open sky, a little above centre
+  const free = Math.max(0, vh - 60 - s * stack), ty = Math.round(56 + free * .42 - top * s);
   stage.style.transform = mob ? '' : `translateY(${ty}px) scale(${s})`;
-  // the card is drawn smaller than its layout box: when the drawn stack fits the window there is nothing to scroll to
-  document.documentElement.style.overflowY = !mob && ty + s * (top + Math.max(H, c.offsetHeight) + (log.offsetHeight ? 12 + log.offsetHeight : 0)) <= vh ? 'hidden' : '';
-  stage.style.paddingTop = mob && !phone ? top + Math.round(Math.max(0, vh - top - stack0 - 8) * .42) + 'px' : '';
+  document.documentElement.style.overflowY = !mob && ty + s * (top + stack) <= vh ? 'hidden' : '';
+  stage.style.paddingTop = mob && !phone ? top + Math.round(Math.max(0, vh - top - stack - 8) * .42) + 'px' : '';
   if (!c.offsetHeight) return;
-  slot.style.width = W + 'px'; slot.style.height = Math.max(H, c.offsetHeight) + 'px'; log.style.width = W + 'px';
+  slot.style.width = W + 'px'; slot.style.height = (clip ? H : Math.max(H, c.offsetHeight)) + 'px'; log.style.width = W + 'px';
   if (!out.matches(':hover')) outEnd();
 }
+addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); addEventListener('pageshow', fit);
+// any change inside the card (a new step, an alert, a longer list) measures again on the next frame
+let fitQ = 0; const refit = () => { if (!fitQ) fitQ = requestAnimationFrame(() => { fitQ = 0; fit(); }); };
+new MutationObserver(refit).observe(slot, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+window.visualViewport && visualViewport.addEventListener('resize', fit);
 new ResizeObserver(fit).observe(document.body);
 $$('.scr').forEach(s => new ResizeObserver(() => { if (s === cur()) fit(); }).observe(s));
 document.fonts && document.fonts.ready.then(fit);
@@ -1179,6 +1241,13 @@ function renderSum() {
   // nothing changed since the saved quote: go straight back to it instead of pricing again
   const clean = !!S.quote && !S.stale && !dirty(), go = $('#sumGo');
   go.dataset.act = clean ? 'backQuote' : 'submit'; go.querySelector('.t').textContent = clean ? 'Back to my quote' : S.quote ? 'Update my quote' : 'Get my quote';
+  // one cover only: say what buying online needs, and let one tap add it
+  const miss = !a.covers.pl ? 'Public liability' : !a.covers.eq ? 'Business equipment' : '', note = $('#sumNote');
+  note.hidden = !miss;
+  if (miss) {
+    note.innerHTML = `<strong>Add ${miss === 'Public liability' ? 'public liability' : 'equipment cover'} to buy online</strong>${a.covers.eq ? 'Customers come into your shop, so online we sell equipment cover together with public liability.' : a.premises === 'One leased shop' ? 'Your equipment is kept on site, so online we sell public liability together with equipment cover.' : 'Online, we sell public liability and equipment cover together.'}`;
+    go.dataset.act = 'addCover'; go.querySelector('.t').textContent = 'Add it and get my quote';
+  }
 }
 
 /* ── Quote ────────────────────────────────────────────────────────── */
@@ -1343,6 +1412,7 @@ document.addEventListener('click', async e => {
     renderQ(true); show('q'); busy = false; return; }
   if (a === 'toSum') { goSum(); return; }
   if (a === 'backQuote') { busy = true; await press(t); renderQuote(false); show('quote'); busy = false; return; }
+  if (a === 'addCover') { S.a.covers.pl = S.a.covers.eq = true; onAnswerChange(); save(); say('[SAVED] Cover · both added'); renderSum(); return generate(t); }
   if (a === 'submit' || a === 'retryQuote') return generate(t);
   if (a === 'editEmp') return openEdit(t);
   if (a === 'mCancel') { closeEdit(); say('[EDIT] Cancelled. Nothing changed.'); return; }
@@ -1361,14 +1431,15 @@ document.addEventListener('click', async e => {
 
 async function generate(btn) {
   const bad = firstBad(4); if (bad >= 0) { toBad(bad); return; }
+  if (!(S.a.covers.pl && S.a.covers.eq)) { goSum(); return; }
   normalise();
   busy = true; await press(btn); btn.classList.add('loading');
   if (S.screen !== 'gen') { show('gen'); }
   $('#genFail').hidden = true; $('#ticks').hidden = false; $('#genTitle').textContent = 'Pricing cover for ' + S.a.name;
-  $$('#ticks li').forEach(li => li.classList.remove('done'));
+  $$('#ticks li').forEach(li => li.classList.remove('done', 'now'));
   btn.classList.remove('loading');
   say('[QUOTE] Sending your answers…');
-  for (const li of $$('#ticks li')) { await wait(420); li.classList.add('done'); }
+  for (const li of $$('#ticks li')) { li.classList.add('now'); await wait(520); li.classList.remove('now'); li.classList.add('done'); }
   await wait(250);
   if (fails.quote) {                                    // generation failure: keep answers, offer retry, no quote saved
     fails.quote = false; $('.demo [data-fail=quote]').checked = false; syncArmed();

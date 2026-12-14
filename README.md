@@ -16,6 +16,10 @@ An interactive prototype of a small-business insurance journey, from the first q
 - Desktop and mobile layouts, night and light mode, keyboard access, and status that never relies on colour alone.
 - A still screen on phones: every step fits, nothing scrolls or jumps while you type.
 
+## A note on night mode
+
+The prototype opens in night mode, and I'd love you to try both. I really like Corgi's light colours, and I lean towards light interfaces myself. But a lot of people look at things like insurance on their phone in the evening, after the shop has closed, and for them a dark screen is simply kinder. So I built the night mode from the same palette: the same orange, the same Geist, the same logo. The **sun icon** in the top bar switches between them, and `?theme=light` opens the light mode directly.
+
 ## How it is built
 
 One self-contained `index.html`: plain HTML, CSS and JavaScript. No build step, no dependencies, no network calls. Open the file or serve the folder from any static host.
@@ -57,3 +61,28 @@ Failures are switched on in **Demo controls**. Each one fails once, then works o
 ### Deliberate limits
 
 The brief supplied two prices only, so the prototype refuses rather than guesses: only the retail bakery can be quoted, employees can be 2 or 4, and with only one cover chosen the summary offers to add the other before pricing. The draft lives in the browser's local storage, so it resumes in the same browser only.
+
+## Reflection
+
+**What I noticed.** The brief looks like a form, but it is really about one number changing: 2 employees becomes 4, and £65 becomes £82. Almost every state in it asks the same question from a different angle: which price is true right now, and what exactly did the customer agree to? The happy path was the easy part. Keeping the interface honest through edits, failures and reloads was the real work.
+
+**The main decision.** I gave the prototype one rule and applied it everywhere: a quote belongs to the exact answers it was priced on. If any answer changes, the price is marked out of date, the earlier acceptance is cleared, and checkout stays locked until a new price arrives. Cancelled edits, failed recalculations, a closed tab mid-update and edits after acceptance all follow from that one rule, so I did not need a special case for each.
+
+**Other decisions.**
+
+- *Correct in context.* The employee count is edited in a small dialog on the quote itself, so the owner sees the old price, the new price and the reason in one place. Every other answer has its own **Change** link too.
+- *Explain the change in plain words.* "Your price went up by £17 a month because you now employ 4 people instead of 2. Your cover hasn't changed."
+- *A still screen.* The card and the activity feed keep one size for the whole journey. When a step holds more than fits, the card's content is drawn a little smaller instead of scrolling, so a phone never scrolls, bounces or jumps while you type.
+- *First question built around Corgi's customers.* Sectors come from Corgi's own industry list plus the small businesses a business owner's policy serves, with a search across all of them. It also understands a word typed in the wrong keyboard layout.
+- *Motion with a budget.* Only two moments get the full animation: the quote arriving and the policy being bought. Everything else gets quiet feedback.
+- *Status is never colour alone.* Errors carry an icon and text, the old price is struck through and labelled, and completed steps show a tick.
+
+**Trade-offs.**
+
+- A dark, glass-like interface is a bolder reading of the brand than Corgi's white-and-orange documents. I kept the logo, the orange and Geist exact, and the light mode uses the site's own colours.
+- Fitting every step to the screen means that on the smallest phones the longest screens are drawn smaller. I chose that over scrolling, and would test it with real customers.
+- A single file of plain JavaScript is easy to open and review, but it is not how I would structure production code.
+- Refusing unsupported inputs (other trades, 3 employees) is accurate to the brief, but a real customer would hit those walls. In production these would be real prices.
+- The quick-fill hints and the activity feed under the card are there to make review faster. The feed can be swiped back to read its history and returns to the newest line by itself. I would test whether real customers want either.
+
+**What I would do next.** Test the cover step wording with real shop owners, especially "excess" and the stock-spoilage exclusion. Run a full screen-reader pass. Add address lookup, and a "continue on another device" link by email. Then break the screens into components and connect a real rating service.

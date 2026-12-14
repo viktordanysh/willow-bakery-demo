@@ -286,11 +286,11 @@ button{cursor:pointer}
 .log .bar{display:flex;gap:7px;padding:10px 14px;background:var(--bar)}
 .log .bar i{width:10px;height:10px;border-radius:50%;background:#EC5C5C}.log .bar i:nth-child(2){background:#F1BF4D}.log .bar i:nth-child(3){background:#58C26B}
 .log pre{height:86px;padding:10px 16px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;font:400 12.5px/1.65 var(--mono);color:#D5D8DE;white-space:pre-wrap}
-.log .t{color:#86D99A}
+.log .t{color:var(--acc-t)}
 [data-theme=light] .log{background:rgba(255,255,255,.72)}
 [data-theme=light] .log .bar{background:rgba(25,25,25,.05)}
 [data-theme=light] .log pre{color:#3D3D3D}
-[data-theme=light] .log .t{color:#1F8A4C}
+[data-theme=light] .log .t{color:var(--acc-t)}
 [data-theme=light] .log .cur{background:var(--p1)}
 .log .cur{display:inline-block;width:7px;height:14px;margin-left:2px;vertical-align:-2px;background:var(--mint);animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
@@ -519,6 +519,7 @@ button{cursor:pointer}
     overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;-webkit-user-select:none;user-select:none}
   .sectors.drag{cursor:grabbing}.sectors.drag button{pointer-events:none}}
 /* ── v14: a still page ── */
+.log .t.bad,[data-theme=light] .log .t.bad{color:var(--err)}
 html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{position:fixed;inset:0}
@@ -910,7 +911,7 @@ function say(text) {
     while (out.children.length > 60) out.firstChild.remove();
     outEnd();
     const m = text.match(/^(\[[^\]]+\])(.*)$/);
-    if (m) { const s = document.createElement('span'); s.className = 't'; s.textContent = m[1]; line.append(s); }
+    if (m) { const s = document.createElement('span'); s.className = m[1] === '[ERROR]' ? 't bad' : 't'; s.textContent = m[1]; line.append(s); }
     const body = document.createTextNode(''); line.append(body);
     const cur = document.createElement('span'); cur.className = 'cur'; line.append(cur);
     for (const ch of (m ? m[2] : text)) { body.data += ch; await wait(12); }

@@ -352,7 +352,6 @@ button{cursor:pointer}
   .kick{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .dash{padding:14px 13px;gap:10px}
   .tiles{grid-template-columns:1fr 1fr;gap:8px}.tile{padding:9px 11px}.tile .d{display:none}.tile .k{font-size:11.5px}.tile .v{font-size:16px}.tile .tag{display:none}
-  .answers div:not(.hl){display:none}
   .hero{gap:4px}.hero .shield{max-width:150px}
   .price{font-size:38px}
   .hello small{font-size:13px}.hello strong{font-size:20px}
@@ -519,6 +518,8 @@ button{cursor:pointer}
     overscroll-behavior-x:contain;touch-action:pan-x;cursor:grab;-webkit-user-select:none;user-select:none}
   .sectors.drag{cursor:grabbing}.sectors.drag button{pointer-events:none}}
 /* ── v14: a still page ── */
+@media (max-width:520px){#hero:has(#why.show) .shield{display:none}
+  .answers div{padding:5px 12px;font-size:12.5px;gap:8px;line-height:1.3}.answers b{gap:10px}.answers span{white-space:nowrap}}
 .log .t.bad,[data-theme=light] .log .t.bad{color:var(--err)}
 html,body{height:100%;overflow:hidden!important;overscroll-behavior:none}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -630,7 +631,7 @@ body{position:fixed;inset:0}
         <li><i><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="9"/><path class="tk" pathLength="1" d="M6.2 10.3l2.6 2.6 5-5.4"/></svg></i>Turnover, team and claims history</li>
         <li><i><svg viewBox="0 0 20 20"><circle class="tr" cx="10" cy="10" r="9"/><path class="tk" pathLength="1" d="M6.2 10.3l2.6 2.6 5-5.4"/></svg></i>Your cover and its limits</li>
       </ul>
-      <div class="alert" id="genFail" hidden>
+      <div class="alert" id="genFail" data-reserve="gen" hidden>
         <strong>We couldn't get your quote</strong>
         <p>Nothing is lost. Your answers are saved. Please try again.</p>
         <button class="btn" type="button" data-act="retryQuote"><span class="t">Try again</span><span class="spin"></span></button>
@@ -662,8 +663,8 @@ body{position:fixed;inset:0}
           </svg>
           <div class="price num" aria-live="polite"><span id="price">£0</span><em>/month</em></div>
           <span class="stale" id="staleTag">Old price · out of date</span>
-          <div class="was" id="was" hidden>was <s id="wasP">£65</s></div>
-          <p class="why" id="why"></p>
+          <div class="was" id="was" data-reserve="changed" hidden>was <s id="wasP">£65</s></div>
+          <p class="why" id="why" data-reserve="changed" data-reserve-text="Your price went up by £17 a month because you now employ 4 people instead of 2. More staff means more people the cover has to protect. Your cover hasn't changed."></p>
           <div class="cap" id="cap">12 monthly payments · no fees</div>
         </div>
         <div class="stack" style="gap:12px">
@@ -679,7 +680,7 @@ body{position:fixed;inset:0}
           </div>
         </div>
       </div>
-      <div class="alert" id="recalcFail" hidden>
+      <div class="alert" id="recalcFail" data-reserve="stale" hidden>
         <strong>We couldn't update your price</strong>
         <p>Your change to <b id="rfN">4</b> employees is kept. The old price is out of date, so you can't continue until we update it.</p>
         <button class="btn" type="button" data-act="retryRecalc" style="max-width:280px"><span class="t">Update price again</span><span class="spin"></span></button>
@@ -694,7 +695,7 @@ body{position:fixed;inset:0}
     <section class="scr pad stack" id="s-accept" data-w="m" aria-label="Review and accept">
       <div class="kick rise" style="--i:0">Before you pay</div>
       <h2 class="h2 rise" style="--i:1">Review and accept</h2>
-      <div class="note rise" id="reaccept" style="--i:1" hidden><strong>Your answers changed</strong>Please check the new price and accept again.</div>
+      <div class="note rise" id="reaccept" data-reserve="reaccept" style="--i:1" hidden><strong>Your answers changed</strong>Please check the new price and accept again.</div>
       <div class="sched rise blk grow" style="--i:2" id="acceptSum"></div>
       <label class="consent gl rise blk" style="--i:3"><input type="checkbox" id="accept"><span class="box"></span><span id="acceptText"></span></label>
       <div class="nav rise blk" style="--i:4">
@@ -718,7 +719,7 @@ body{position:fixed;inset:0}
         <div id="g-cvc" class="grp"><label class="lbl" for="f-cvc">CVC</label><div class="field gl"><input id="f-cvc" inputmode="numeric" autocomplete="off" data-fill="123" placeholder="123"><span class="kbd"><b>→</b>fill</span></div><div class="err" id="e-cvc"></div></div>
       </div>
       </div>
-      <div class="alert" id="payFail" hidden><strong>Payment didn't go through</strong><p id="payFailP">The test bank declined it. Nothing was charged. Your accepted quote and card details are kept. Try again.</p></div>
+      <div class="alert" id="payFail" data-reserve="pay" hidden><strong>Payment didn't go through</strong><p id="payFailP">The test bank declined it. Nothing was charged. Your accepted quote and card details are kept. Try again.</p></div>
       <button class="btn rise blk" style="--i:6" type="button" data-act="pay" id="payBtn"><span class="t" id="payLbl">Pay £82</span><span class="spin"></span></button>
       <button class="ghost rise" style="--i:7;justify-self:center" type="button" data-act="toAcceptBack">Back</button>
     </section>
@@ -1156,18 +1157,32 @@ const stage = $('.stage'), SCALE = .9, CAP = 690, CARD_D = 620;
 /* The card never scrolls. If a step holds more than fits, the whole card content is drawn smaller
    (CSS zoom, so text stays sharp and the layout reflows at the wider width). */
 function fitCard(c, W, H) {
-  const key = W + 'x' + H, nat = w => { c.style.width = w + 'px'; return c.offsetHeight; };
-  const id = key + (c.id === 's-q' ? ':' + S.step : '');
+  const key = W + 'x' + H, id = key + (c.id === 's-q' ? ':' + S.step : '');
   let k = c.dataset.key === id ? +c.dataset.k || 1 : 1;
   c.classList.remove('clip'); c.style.zoom = ''; c.style.height = 'auto';
+  // A screen can show one message at a time (an error, or the note explaining a new price).
+  // Size the content once for the tallest of those states, so nothing shrinks when a message appears.
+  const mem = [...c.querySelectorAll('[data-reserve]')], hero = c.querySelector('.hero');
+  const saved = mem.map(e => [e, e.hidden, e.innerHTML, e.classList.contains('show')]), stale = hero && hero.classList.contains('is-stale');
+  const setGroup = g => {
+    mem.forEach(e => { const on = e.dataset.reserve === g;
+      if (e.dataset.reserveText != null) { e.innerHTML = on ? e.dataset.reserveText : ''; e.classList.toggle('show', on); } else e.hidden = !on; });
+    if (hero) hero.classList.toggle('is-stale', g === 'stale');
+  };
+  const groups = [...new Set(mem.map(e => e.dataset.reserve))];
+  const nat = w => { c.style.width = w + 'px'; if (!groups.length) return c.offsetHeight;
+    let n = 0; [''].concat(groups).forEach(g => { setGroup(g); n = Math.max(n, c.offsetHeight); }); return n; };
   const n0 = nat(W / k) * k;
   // on the same step the size only ever stays or shrinks, so typing or a message never makes the card breathe
   if (!(c.dataset.key === id && n0 <= H + .5)) {
     k = 1;
     if (nat(W) > H) { let lo = .5, hi = 1; for (let i = 0; i < 8; i++) { const m = (lo + hi) / 2; if (nat(W / m) * m <= H) lo = m; else hi = m; } k = lo; }
   }
+  saved.forEach(([e, h, html, show]) => { e.hidden = h; if (e.innerHTML !== html) e.innerHTML = html; e.classList.toggle('show', show); });
+  if (hero) hero.classList.toggle('is-stale', stale);
   c.style.zoom = k < 1 ? k : ''; c.style.width = W / k + 'px'; c.style.height = H / k + 'px';
   c.dataset.key = id; c.dataset.k = k;
+  if (window.slotWatch) slotWatch.takeRecords();   // our own measuring is not a content change
 }
 let lastVh = 0;
 function fit() {
@@ -1208,7 +1223,7 @@ function fit() {
 addEventListener('resize', fit); addEventListener('orientationchange', () => setTimeout(fit, 250)); addEventListener('pageshow', fit);
 // any change inside the card (a new step, an alert, a longer list) measures again on the next frame
 let fitQ = 0; const refit = () => { if (!fitQ) fitQ = requestAnimationFrame(() => { fitQ = 0; fit(); }); };
-new MutationObserver(refit).observe(slot, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+const slotWatch = window.slotWatch = new MutationObserver(refit); slotWatch.observe(slot, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
 window.visualViewport && visualViewport.addEventListener('resize', fit);
 new ResizeObserver(fit).observe(document.body);
 $$('.scr').forEach(s => new ResizeObserver(() => { if (s === cur()) fit(); }).observe(s));

@@ -46,7 +46,7 @@ The checkout is labelled TEST and comes prefilled: card `4242 4242 4242 4242`, e
 
 ### Trigger each state
 
-Failures are switched on in **Demo controls**. Each one fails once, then works on retry.
+Failures are switched on in **Demo controls** (top right; on a phone the button reads **Demo**). Each one fails once, then works on retry.
 
 | State | How to trigger | What should happen |
 |---|---|---|

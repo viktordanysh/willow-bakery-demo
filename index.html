@@ -459,6 +459,14 @@ button{cursor:pointer}
 @media (max-width:760px){#s-pay .row2{grid-template-columns:repeat(2,minmax(0,1fr))}.alert{padding:10px 12px;gap:6px}.alert p{font-size:13px;line-height:1.4}.hero.is-stale .shield{display:none}}
 .pill{white-space:nowrap}@media (max-width:420px){#demoBtn span{display:none}}
 .pill.armed::after{content:"";display:inline-block;width:7px;height:7px;margin-left:8px;border-radius:50%;background:var(--p1);box-shadow:0 0 8px var(--p1);vertical-align:1px}
+/* ── v11 ── */
+.nw{white-space:nowrap}
+.payhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 18px}.payhead .help{font-size:13.5px}
+@media (max-width:520px){.hm{display:none}}
+.answers b{display:flex;gap:14px;align-items:center;justify-content:flex-end}
+.answers .hl{background:none}
+.cv{display:flex;justify-content:space-between;align-items:baseline;gap:4px 10px;font-size:14px;color:var(--text-2)}.cv b{font-weight:700;color:var(--text);font-variant-numeric:tabular-nums}
+@media (max-width:760px){#s-done .tile #dPaidD,#s-done .tile #dWho{display:block;font-size:11.5px;line-height:1.35}.cv{font-size:12px;flex-wrap:wrap;line-height:1.25}#s-done .tile .tag{display:inline-flex}#s-done #dDates{font-size:15px!important}}
 /* ── v10 ── */
 #grain{position:fixed;inset:0;z-index:60;pointer-events:none;image-rendering:pixelated}
 [data-theme=light] #grain{display:none}
@@ -641,7 +649,7 @@ button{cursor:pointer}
     <!-- Buy: 11 checkout -->
     <section class="scr pad stack" id="s-pay" data-w="m" aria-label="Payment">
       <div class="kick rise" style="--i:0">Payment</div>
-      <h2 class="h2 rise" style="--i:1" id="payTitle">Pay £82 today</h2>
+      <div class="payhead rise" style="--i:1"><h2 class="h2" id="payTitle">Pay £82 today</h2><p class="help" id="paySub">First of 12 monthly payments. £984 for the year, no fees.</p></div>
       <div class="note rise" style="--i:2"><strong><span class="testtag">TEST</span>&nbsp; Demo checkout</strong>No real money moves. Use the test card below.</div>
       <div id="g-cname" class="grp rise blk" style="--i:3"><label class="lbl" for="f-cname">Name on card</label>
         <div class="field gl"><input id="f-cname" autocomplete="off" data-fill="Alex Morgan" placeholder="Alex Morgan"><span class="kbd"><b>→</b>fill</span></div><div class="err" id="e-cname"></div></div>
@@ -660,7 +668,7 @@ button{cursor:pointer}
     <section class="scr dash" id="s-done" data-w="w" aria-label="Purchase confirmed">
       <div class="dtop rise blk" style="--i:0">
         <div class="hello"><small>You're covered,</small><strong>Willow Bakery</strong></div>
-        <span class="chip ok">Policy active · demo</span>
+        <span class="chip ok" id="dChip">Policy active · demo</span>
       </div>
       <div class="body">
         <div class="hero rise" style="--i:1">
@@ -678,13 +686,15 @@ button{cursor:pointer}
             </g>
             <circle class="sh-dot" r="4.5"><animateMotion dur="9s" repeatCount="indefinite" path="M12 160a138 42 0 1 0 276 0a138 42 0 1 0-276 0"/></circle>
           </svg>
-          <div class="cap">Paid and active</div>
+          <div class="cap" id="dCap">Paid and active</div>
         </div>
         <div class="tiles">
-          <div class="tile rise" style="--i:2"><div class="k">Policy reference</div><div class="policy">DEMO-WB-001</div><div class="d">Keep this if you ever need to claim.</div></div>
-          <div class="tile rise" style="--i:3"><div class="k">Cover dates</div><div class="v" style="font-size:17px" id="dDates">7 Dec 2026 – 6 Dec 2027</div><div class="d">Public liability £1m · equipment £15,000</div></div>
-          <div class="tile rise" style="--i:4"><div class="k">Payment receipt <span class="tag inc">Paid</span></div><div class="v num" id="paid">£0</div><div class="d" id="receiptD"></div></div>
-          <div class="tile rise" style="--i:5"><div class="k">Your details</div><div class="v" style="font-size:17px" id="dEmp">4 employees</div><div class="d" id="dPrice"></div>
+          <div class="tile rise" style="--i:2"><div class="k">Policy reference</div><div class="policy">DEMO-WB-001</div><div class="d" id="dWho">Willow Bakery · 4 employees</div></div>
+          <div class="tile rise" style="--i:3"><div class="k">Cover dates</div><div class="v" style="font-size:17px" id="dDates">7 Dec 2026 – 6 Dec 2027</div><div class="d" id="dLen">12 months of cover. Quote your reference to claim.</div></div>
+          <div class="tile rise" style="--i:4"><div class="k">What's covered</div>
+            <div class="cv"><span>Public liability</span><b>£1,000,000</b></div><div class="cv"><span>Business equipment</span><b>£15,000</b></div>
+            <div class="d">£250 excess on equipment claims. Stock spoilage isn't covered.</div></div>
+          <div class="tile rise" style="--i:5"><div class="k">First payment <span class="tag inc">Paid</span></div><div class="v num" id="paid">£0</div><div class="d" id="dPaidD"></div>
             <button class="dl" type="button" data-act="receipt"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7zM14 3v4h4M10 12h5M10 16h5"/></svg>View receipt</button></div>
         </div>
       </div>
@@ -719,7 +729,7 @@ button{cursor:pointer}
     <h2 class="h2" id="rTitle">Payment receipt</h2>
     <div class="sched" id="rBody"></div>
     <p class="fine">Demo document from a design prototype. Not a real policy or payment.</p>
-    <div class="mbtns"><button class="ghost" type="button" data-act="rClose">Close</button><button class="btn" type="button" data-act="rPrint"><span class="t">Print or save PDF</span></button></div>
+    <div class="mbtns"><button class="ghost" type="button" data-act="rClose">Close</button><button class="btn" type="button" data-act="rPrint"><span class="t">Print receipt</span></button></div>
   </div>
 </div>
 
@@ -963,7 +973,7 @@ function field(id, label, fill, opt = {}) {
   return `<div class="grp" id="g-${id}"><label class="lbl" for="f-${id}">${label}</label>
     <div class="field gl ${v === '' ? 'empty' : ''}">${opt.icon ? `<svg viewBox="0 0 24 24">${ico[opt.icon]}</svg>` : ''}${opt.pre ? `<span class="pre">${opt.pre}</span>` : ''}
     <input id="f-${id}" data-k="${id}" value="${esc(v)}" placeholder="${esc(opt.ph || fill)}" data-fill="${esc(fill)}" ${opt.type ? `type="${opt.type}"` : ''} ${opt.mode ? `inputmode="${opt.mode}"` : ''} autocomplete="off" ${opt.min ? `min="${opt.min}"` : ''}>
-    <span class="kbd"><b>→</b>fill</span></div><div class="err" id="e-${id}"></div>${opt.hint ? `<p class="fine">${opt.hint}</p>` : ''}</div>`;
+    <span class="kbd"><b>→</b>fill</span></div>${opt.hint ? `<p class="fine hint">${opt.hint}</p>` : ''}<div class="err" id="e-${id}"></div></div>`;
 }
 function choice(id, label, list, two) {
   return `<div class="grp" id="g-${id}" role="radiogroup" aria-label="${esc(label || 'Choose one')}">${label ? `<span class="lbl">${label}</span>` : ''}<div class="opts ${typeof two === 'string' ? two : two ? 'two' : ''}">
@@ -988,9 +998,9 @@ const Q = [
       if (!a.city.trim()) e.city = 'Enter a town';
       if (!/^[A-Za-z]{1,2}\d[A-Za-z\d]?\s*\d[A-Za-z]{2}$/.test(a.postcode.trim())) e.postcode = 'e.g. BS1 4QA';
       if (!a.contact.trim()) e.contact = 'Enter your name';
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim())) e.email = 'Check the email';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email.trim())) e.email = 'Enter a full email address';
       return e; } },
-  { k: 'Cover', h: 'What would you like to cover?', help: 'Most bakeries choose both. Select each one you need.',
+  { k: 'Cover', h: 'Choose your cover', help: 'Pick each cover you need. This demo has one price, for both together.',
     body: () => `<div class="grp" id="g-covers"><div class="opts">
       ${[['pl', 'Public liability', 'Pays if a customer is hurt at your shop or made ill by something you sold, including legal costs.', ['Limit <b>£1,000,000</b>']],
          ['eq', 'Business equipment', 'Repairs or replaces ovens, mixers, fridges and tills after damage, theft or breakdown.', ['Cover <b>£15,000</b>', 'Excess <b>£250</b> per claim', 'Excludes <b>stock spoilage</b>']]]
@@ -999,7 +1009,7 @@ const Q = [
             <span class="top">${t}<i></i></span><span class="what">${d}</span><span class="facts">${f.map(x => `<span class="chip">${x}</span>`).join('')}</span></button>`; }).join('')}
       </div><div class="err" id="e-covers"></div>
       <p class="fine">Stock spoilage means food that goes off, for example when a fridge breaks down. It isn't covered by this policy.</p></div>`,
-    check: a => (a.covers.pl && a.covers.eq) ? {} : { covers: (a.covers.pl || a.covers.eq) ? 'This demo prices both covers together' : 'Choose the cover you need' } },
+    check: a => (a.covers.pl && a.covers.eq) ? {} : { covers: (a.covers.pl || a.covers.eq) ? 'Select both. This demo prices them together.' : 'Choose the cover you need' } },
   { k: 'A few more details', h: 'Almost there', help: 'These help us price your cover.',
     body: () => field('turnover', 'Yearly turnover', '180,000', { pre: '£', mode: 'numeric' }) +
       field('employees', 'Employees', '2', { icon: 'ppl', mode: 'numeric', hint: 'Everyone you pay, including part-time and weekend staff.' }) +
@@ -1035,8 +1045,8 @@ function renderQ(focusFirst) {
   $('#qBody').innerHTML = `<div class="kick">Step ${S.step + 1} of 5 · ${q.k}</div><h2 class="h2">${q.h}</h2><p class="help">${q.help}</p><div class="stack">${q.body()}</div>`;
   $$('#qBody .stack>*').forEach((el, i) => el.style.setProperty('--k', i));
   const qb = $('#qBody'); qb.classList.remove('stag'); void qb.offsetWidth; qb.classList.add('stag');
-  $('#qBack').style.display = S.step === 0 ? 'none' : ''; $('#s-q .nav').classList.toggle('solo', S.step === 0);
-  $('#qNext .t').textContent = S.ret ? 'Save and return' : 'Continue';
+  $('#qBack').style.display = S.step === 0 && S.ret !== 'quote' ? 'none' : ''; $('#s-q .nav').classList.toggle('solo', S.step === 0 && S.ret !== 'quote');
+  $('#qNext .t').textContent = S.ret ? 'Save and return' : 'Continue'; $('#qBack').textContent = S.ret === 'quote' ? 'Cancel' : 'Back';
   if (focusFirst) setTimeout(() => $('#qBody h2').focus({ preventScroll: true }), 50);
   if (S.step === 0) requestAnimationFrame(() => secSync());
 }
@@ -1180,9 +1190,10 @@ function countTo(el, to, dur = 900) {
 function renderQuote(animate) {
   const a = S.a, q = S.quote;
   $('#answers').innerHTML = [
-    ['Business', `${a.name} · ${a.postcode.toUpperCase()}`], ['Turnover', '£' + (+String(a.turnover).replace(/[,\s£]/g, '')).toLocaleString('en-GB')],
-    ['Claims, last 5 years', a.claims], ['Cover starts', fmtDate(a.start)]].map(([k, v]) => `<div><span>${k}</span><b>${esc(v)}</b></div>`).join('') +
-    `<div class="hl"><span>Employees</span><b style="display:flex;gap:14px;align-items:center">${esc(a.employees)}<button class="link" type="button" data-act="editEmp" aria-label="Change number of employees">Change</button></b></div>`;
+    ['Business', `${a.name} · ${a.postcode.toUpperCase()}`, 1, 'business details'], ['Turnover', '£' + (+String(a.turnover).replace(/[,\s£]/g, '')).toLocaleString('en-GB'), 3, 'turnover'],
+    ['Claims, last 5 years', a.claims, 3, 'previous claims'], ['Cover starts', fmtDate(a.start), 3, 'start date']]
+    .map(([k, v, step, what]) => `<div><span>${k}</span><b>${esc(v)}<button class="link" type="button" data-act="edit" data-step="${step}" data-ret="quote" aria-label="Change ${what}">Change</button></b></div>`).join('') +
+    `<div class="hl"><span>Employees</span><b>${esc(a.employees)}<button class="link" type="button" data-act="editEmp" aria-label="Change number of employees">Change</button></b></div>`;
   $('#s-quote .hello strong').textContent = a.name; $('#cap').textContent = S.stale ? 'Price needs updating' : '12 monthly payments · no fees';
   $('#hero').classList.toggle('is-stale', S.stale);
   $('#recalcFail').hidden = !S.stale; $('#rfN').textContent = a.employees;
@@ -1215,16 +1226,18 @@ function renderPay() {
   const dflt = { cname: S.a.contact || 'Alex Morgan', card: '4242 4242 4242 4242', exp: '12/29', cvc: '123' };
   for (const k in dflt) if (!S.payDetails[k]) S.payDetails[k] = dflt[k];
   save();
-  const p = gbp(S.quote.price); $('#payTitle').textContent = `Pay ${p} today`; $('#payLbl').textContent = `Pay ${p}`;
+  const p = gbp(S.quote.price); $('#payTitle').textContent = `Pay ${p} today`; $('#paySub').textContent = `First of 12 monthly payments. ${gbp(S.quote.price * 12)} for the year, no fees.`; $('#payLbl').textContent = `Pay ${p}`;
   for (const id of ['cname', 'card', 'exp', 'cvc']) { const i = $('#f-' + id); i.value = S.payDetails[id] || ''; i.closest('.field').classList.toggle('empty', !i.value); }
 }
+function polState() { return S.a.start > TODAY ? 'starts ' + fmtDate(S.a.start) : 'is active'; }
 function renderDone() {
   const q = S.quote, a = S.a;
   $('#s-done .hello strong').textContent = a.name;
-  $('#dDates').textContent = `${fmtDate(a.start)} – ${fmtDate(endDate(a.start))}`;
-  $('#dEmp').textContent = `${a.employees} employees`;
-  $('#dPrice').textContent = `Agreed price ${gbp(q.price)} a month, ${gbp(q.price * 12)} a year.`;
-  $('#receiptD').textContent = `Paid ${fmtDate(TODAY)} · test card ending 4242. 11 more payments of ${gbp(q.price)}.`;
+  $('#dDates').innerHTML = `<span class="nw">${fmtDate(a.start)} –</span> <span class="nw">${fmtDate(endDate(a.start))}</span>`;
+  $('#dWho').innerHTML = `<span class="hm">${esc(a.name)} · </span>${esc(a.employees)} employees`;
+  const later = a.start > TODAY;
+  $('#dChip').textContent = later ? 'Policy bought · demo' : 'Policy active · demo'; $('#dCap').textContent = later ? 'Paid · cover starts ' + fmtDate(a.start) : 'Paid and active';
+  $('#dPaidD').textContent = `Paid ${fmtDate(TODAY)}. 11 more monthly payments of ${gbp(q.price)}. No fees.`;
   tw.set($('#paid'), 0);
   return () => countTo($('#paid'), q.price, 900);
 }
@@ -1307,16 +1320,27 @@ document.addEventListener('click', async e => {
     const errs = Q[S.step].check(S.a);
     if (Object.keys(errs).length) { ripple(t); showErrs(errs); say(`[CHECK] ${Object.keys(errs).length} answer${Object.keys(errs).length > 1 ? 's' : ''} need${Object.keys(errs).length > 1 ? '' : 's'} a look`); return; }
     busy = true; await press(t); say(`[SAVED] ${Q[S.step].k}`);
-    if (S.ret === 'sum' || S.step === 3) { S.ret = null; busy = false; goSum(); return; }
+    if (S.ret === 'quote' && S.quote) {                     // changed from the quote: price it again if anything is different, then go straight back
+      S.ret = S.snap = null; busy = false;
+      if (dirty() || S.stale) return generate(t);
+      normalise(); save(); renderQuote(false); show('quote'); return;
+    }
+    if (S.ret || S.step === 3) { S.ret = null; busy = false; goSum(); return; }
     await stepTo(S.step + 1, 1); busy = false; return;
   }
   if (a === 'back') {
     busy = true; await press(t, 120);
+    if (S.ret === 'quote' && S.snap && S.quote) {             // cancel: put every answer back as it was and return to the quote
+      const z = JSON.parse(S.snap); S.a = z.a; S.accepted = z.accepted; S.reaccept = z.reaccept; S.snap = S.ret = null; save();
+      renderQuote(false); show('quote'); say('[EDIT] Cancelled. Nothing changed.'); busy = false; return;
+    }
     if (S.screen === 'sum') { S.step = 3; renderQ(true); show('q'); busy = false; return; }
     if (S.step > 0) await stepTo(S.step - 1, -1);
     busy = false; return;
   }
-  if (a === 'edit') { busy = true; await press(t, 120); S.step = +t.dataset.step; S.ret = 'sum'; renderQ(true); show('q'); busy = false; return; }
+  if (a === 'edit') { busy = true; await press(t, 120); S.step = +t.dataset.step; S.ret = t.dataset.ret || 'sum';
+    S.snap = S.ret === 'quote' ? JSON.stringify({ a: S.a, accepted: S.accepted, reaccept: S.reaccept }) : null;   // so the change can be cancelled
+    renderQ(true); show('q'); busy = false; return; }
   if (a === 'toSum') { goSum(); return; }
   if (a === 'backQuote') { busy = true; await press(t); renderQuote(false); show('quote'); busy = false; return; }
   if (a === 'submit' || a === 'retryQuote') return generate(t);
@@ -1420,7 +1444,7 @@ async function pay(btn) {
   }
   S.paid = true; save();
   const after = renderDone();
-  await signature(btn, 'done', () => { after(); say('[POLICY] DEMO-WB-001 is active'); say('[RECEIPT] ' + gbp(S.quote.price) + ' paid · no fees'); });
+  await signature(btn, 'done', () => { after(); say('[POLICY] DEMO-WB-001 ' + polState()); say('[RECEIPT] ' + gbp(S.quote.price) + ' paid · no fees'); });
   busy = false;
 }
 
@@ -1428,7 +1452,8 @@ function receipt() {
   lastFocus = $('[data-act=receipt]');
   const q = S.quote, a = S.a, row = (k, v) => `<div><span>${k}</span><b>${v}</b></div>`;
   $('#rBody').innerHTML = row('Policyholder', esc(a.name)) + row('Address', `${esc(a.addr)}, ${esc(a.city)} ${esc(a.postcode.toUpperCase())}`) +
-    row('Policy reference', 'DEMO-WB-001') + row('Status', 'Active · demo policy') + row('Cover', `${fmtDate(a.start)} – ${fmtDate(endDate(a.start))}`) + row('Employees', esc(a.employees)) +
+    row('Policy reference', 'DEMO-WB-001') + row('Status', (a.start > TODAY ? 'Starts ' + fmtDate(a.start) : 'Active') + ' · demo policy') + row('Cover dates', `${fmtDate(a.start)} – ${fmtDate(endDate(a.start))}`) +
+    row('Covered', 'Public liability £1,000,000 · Business equipment £15,000') + row('Excess and exclusion', '£250 per equipment claim · stock spoilage not covered') + row('Employees', esc(a.employees)) +
     row('Paid on ' + fmtDate(TODAY), `${gbp(q.price)} · test card ending 4242`) + row('Schedule', `12 × ${gbp(q.price)} = ${gbp(q.price * 12)}, no fees`);
   $('#rveil').classList.add('open'); setTimeout(() => $('#rveil [data-act=rPrint]').focus(), 60);
   say('[DOCS] Receipt opened');
@@ -1485,7 +1510,7 @@ function boot() {
     if (n === 4) { renderSum(); show('sum'); } else { S.step = n; renderQ(false); show('q'); }
   }
   if (resumed && !S.paid) { toast('Welcome back. We kept your answers on this device.', 'Start over', () => { localStorage.removeItem(KEY); location.reload(); }); say('[DRAFT] Picked up where you left off'); }
-  else say(S.paid ? '[POLICY] DEMO-WB-001 is active' : '> New quote · no account needed');
+  else say(S.paid ? '[POLICY] DEMO-WB-001 ' + polState() : '> New quote · no account needed');
 }
 boot();
 </script>
